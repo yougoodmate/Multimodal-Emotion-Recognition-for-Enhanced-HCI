@@ -1,0 +1,39 @@
+seed: 42
+device: "auto"   # "cpu", "cuda", or "auto"
+
+data:
+  class_names: ["neutral", "happy", "angry"]
+  frames: 8
+  frame_size: 96       # H=W for face frames
+  audio_sr: 16000
+  audio_sec: 2.0       # crop/pad to N seconds
+  n_mels: 64
+  text_max_len: 64
+
+model:
+  vision:
+    out_dim: 128
+  audio:
+    out_dim: 128
+  text:
+    vocab_size: 20000
+    embed_dim: 128
+    hidden_dim: 128
+    num_layers: 1
+    bidirectional: true
+    dropout: 0.1
+    out_dim: 128
+  fusion:
+    hidden: 256
+    dropout: 0.2
+
+optim:
+  lr: 1e-3
+  weight_decay: 1e-4
+
+train:
+  batch_size: 8
+  num_workers: 2
+  epochs: 10
+  val_every: 1
+  out_dir: "runs"
